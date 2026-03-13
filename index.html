@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Product Search</title>
+
+<style>
+body{
+font-family:Arial;
+margin:40px;
+}
+
+input{
+width:400px;
+padding:10px;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+}
+
+.item{
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>AI Product Search</h2>
+
+<input id="searchBox" placeholder="Search product...">
+<button onclick="search()">Search</button>
+
+<div id="results"></div>
+
+<script>
+
+async function search(){
+
+let q = document.getElementById("searchBox").value
+
+if(q.length == 0) return
+
+let res = await fetch("http://172.16.2.90:5000/search?q="+encodeURIComponent(q))
+
+let data = await res.json()
+
+let html = ""
+
+data.forEach(p => {
+
+html += "<div class='item'><b>"+p.code+"</b> - "+p.name+"</div>"
+
+})
+
+document.getElementById("results").innerHTML = html
+
+}
+
+
+document.getElementById("searchBox").addEventListener("keypress", function(e){
+
+if(e.key === "Enter"){
+search()
+}
+
+})
+
+</script>
+
+</body>
+</html>
